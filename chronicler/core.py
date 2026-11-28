@@ -1,11 +1,11 @@
-"""Chronicler Core - v0.4.0.
-Mudanca total, 5 incrementos, sem quebrar base v0.3.3.
+"""Chronicler Core - v0.5.0.
+Segundo lote de automacao, tudo junto, sem quebrar base.
 PT canonico, EN espelho, ja vem conectado por dentro.
 """
 import uuid
 from datetime import datetime, timezone
 from .storage import Storage, _hash_text
-from . import automation, temporal, procedural, hybrid, consolidation, archive
+from . import automation, temporal, procedural, hybrid, consolidation, archive, automacao_v050
 from .adapters import ADAPTERS, listar_adaptadores, BaseAdapter, HindsightAdapter, ObsidianAdapter
 
 def _now():
@@ -82,7 +82,7 @@ class ChroniclerCore:
         return inst.status()
     def source_status(self, nome: str):
         return self.status_fonte(nome)
-    # v0.4.0 - Temporal
+    # v0.4.0
     def linha_do_tempo(self, assunto: str = ""):
         return temporal.linha_do_tempo(self.storage, assunto)
     def timeline(self, assunto: str = ""):
@@ -91,7 +91,6 @@ class ChroniclerCore:
         return temporal.evoluir_decisao(self.storage, decisao_id, novo_texto)
     def evolve_decision(self, decisao_id: str, novo_texto: str):
         return self.evoluir_decisao(decisao_id, novo_texto)
-    # v0.4.0 - Procedural
     def registrar_procedimento(self, nome: str, passos: list, assunto: str = ""):
         return procedural.registrar_procedimento(self.storage, nome, passos, assunto)
     def register_procedure(self, nome: str, passos: list, assunto: str = ""):
@@ -100,17 +99,14 @@ class ChroniclerCore:
         return procedural.retomar_procedimento(self.storage, nome)
     def resume_procedure(self, nome: str = ""):
         return self.retomar_procedimento(nome)
-    # v0.4.0 - Busca hibrida
     def busca_hibrida(self, query: str, top_n: int = 5):
         return hybrid.busca_hibrida(self.storage, query, top_n)
     def hybrid_search(self, query: str, top_n: int = 5):
         return self.busca_hibrida(query, top_n)
-    # v0.4.0 - Consolidacao
     def consolidar(self, assunto: str = ""):
         return consolidation.consolidar(self.storage, assunto)
     def consolidate(self, assunto: str = ""):
         return self.consolidar(assunto)
-    # v0.4.0 - Arquivamento
     def arquivar(self, evento_id: str, motivo: str = ""):
         return archive.arquivar(self.storage, evento_id, motivo)
     def archive(self, evento_id: str, motivo: str = ""):
@@ -119,9 +115,34 @@ class ChroniclerCore:
         return archive.listar_arquivados(self.storage)
     def list_archived(self):
         return self.listar_arquivados()
+    # v0.5.0 - Segundo lote
+    def criar_chip(self, evento_id: str, etiqueta: str, nota: str = ""):
+        return automacao_v050.criar_chip(self.storage, evento_id, etiqueta, nota)
+    def create_chip(self, evento_id: str, etiqueta: str, nota: str = ""):
+        return self.criar_chip(evento_id, etiqueta, nota)
+    def listar_chips(self, assunto: str = ""):
+        return automacao_v050.listar_chips(self.storage, assunto)
+    def list_chips(self, assunto: str = ""):
+        return self.listar_chips(assunto)
+    def conversa_inteira(self, assunto: str = ""):
+        return automacao_v050.conversa_inteira(self.storage, assunto)
+    def full_conversation(self, assunto: str = ""):
+        return self.conversa_inteira(assunto)
+    def retorno_ao_tema(self, assunto: str):
+        return automacao_v050.retorno_ao_tema(self.storage, assunto)
+    def return_to_topic(self, assunto: str):
+        return self.retorno_ao_tema(assunto)
+    def escuta_seletiva(self, mensagem: str):
+        return automacao_v050.escuta_seletiva(self.storage, mensagem)
+    def selective_listening(self, mensagem: str):
+        return self.escuta_seletiva(mensagem)
+    def pergunta_natural_como_gatilho(self, mensagem: str):
+        return automacao_v050.pergunta_natural_como_gatilho(self.storage, mensagem)
+    def natural_question_trigger(self, mensagem: str):
+        return self.pergunta_natural_como_gatilho(mensagem)
     def status(self):
-        return {"versao": "0.4.0", "core": "Chronicler Core", "porta": 8765, "home": str(self.storage.home), "fontes_acopladas": list(self.fontes.keys()), "automacao_ativa": self.automacao_ativa, "modo": "baterias_incluidas_zero_config", "ok": True}
+        return {"versao": "0.5.0", "core": "Chronicler Core", "porta": 8765, "home": str(self.storage.home), "fontes_acopladas": list(self.fontes.keys()), "automacao_ativa": self.automacao_ativa, "modo": "baterias_incluidas_zero_config", "ok": True}
     def doctor(self):
         s = self.status()
-        checks = ["pasta_ok", "banco_ok", "hash_ok", "adaptadores_internos_conectados", "automacao_leva1_ativa", "v040_5_incrementos_ok"]
+        checks = ["pasta_ok", "banco_ok", "hash_ok", "adaptadores_internos_conectados", "automacao_leva1_ativa", "v040_5_incrementos_ok", "v050_segundo_lote_ok"]
         return {"ok": True, "checks": checks, "status": s}

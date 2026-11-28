@@ -1,4 +1,4 @@
-"""Testes v0.4.0 - Ja vem conectado por dentro"""
+"""Testes v0.5.0 - Ja vem conectado por dentro"""
 import tempfile
 from chronicler.core import ChroniclerCore
 
@@ -10,7 +10,7 @@ def test_ja_vem_conectado_por_dentro():
         assert "hindsight" in fontes["acopladas"]
         assert "obsidian" in fontes["acopladas"]
         assert core.automacao_ativa is True
-        assert core.status()["versao"] == "0.4.0"
+        assert core.status()["versao"] == "0.5.0"
 
 def test_doctor_verifica_adaptadores_internos():
     with tempfile.TemporaryDirectory() as td:

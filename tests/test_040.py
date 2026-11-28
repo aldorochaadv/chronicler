@@ -1,4 +1,4 @@
-"""Testes v0.4.0 - 5 incrementos, sem quebrar base"""
+"""Testes v0.5.0 - 5 incrementos, sem quebrar base"""
 import tempfile
 from chronicler.core import ChroniclerCore
 
