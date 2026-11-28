@@ -6,7 +6,7 @@
 
 ## Base declarada: Hindsight como dependência, não cópia
 
-Motor de investigação baseado no **Hindsight**, 【entity-MIT¦canonical_name=MIT】, auto-hospedado, usado como dependência externa. Não copiamos o código do Hindsight e não trocamos o nome dele.
+Motor de investigação baseado no **Hindsight**, MIT, auto-hospedado, usado como dependência externa. Não copiamos o código do Hindsight e não trocamos o nome dele.
 
 Ver `NOTICE.md` e `docs/INSPIRATION.md`.
 
