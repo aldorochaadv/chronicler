@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chronicler"
-version = "0.3.3"
+version = "0.4.0"
 description = "Chronicler Core - memoria persistente, precisa, portatil, PT canonico, EN espelho"
 requires-python = ">=3.11"
 
