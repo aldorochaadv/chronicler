@@ -1,5 +1,5 @@
-﻿"""CLI - chronicler-core start/status/stop/doctor
-Instalacao: pip install chronicler ou clone. Sobe sozinho.
+﻿"""CLI - chronicler-core start/status/stop/doctor - v0.3.1
+Ja vem conectado por dentro, zero-config, baterias incluidas.
 """
 import argparse
 import sys
@@ -12,10 +12,11 @@ def main(argv=None):
     args = p.parse_args(argv)
     core = ChroniclerCore(home=args.home)
     if args.cmd == "start":
-        print("Chronicler Core v0.3.0 subindo em localhost:8765")
+        print("Chronicler Core v0.3.1 subindo em localhost:8765")
         print(f"Home: {core.storage.home}")
+        print(f"Fontes ja conectadas por dentro: {list(core.fontes.keys())}")
         print("Automacao Leva 1 ativa: sussurro + captura em partes + ligacao dos pontos")
-        print("PT canonico, EN espelho. Use Ctrl+C para parar.")
+        print("PT canonico, EN espelho. Zero-config. Use Ctrl+C para parar.")
         try:
             import time
             while True:

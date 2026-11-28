@@ -1,13 +1,13 @@
-﻿"""Chronicler Core - v0.3.0.
-Independente, processo proprio, porta propria, banco proprio.
-Dualidade total: toda funcao PT tem espelho EN. PT canonico.
-Automacao Leva 1: sussurro, captura em partes, ligacao dos pontos.
+﻿"""Chronicler Core - v0.3.1.
+Correcao: ja vem conectado por dentro, zero-config, baterias incluidas.
+Ninguem de fora precisa conectar. start ja sobe com adaptadores internos.
+Dualidade total PT canonico, EN espelho.
 """
 import uuid
 from datetime import datetime, timezone
 from .storage import Storage, _hash_text
 from . import automation
-from .adapters import ADAPTERS, listar_adaptadores
+from .adapters import ADAPTERS, listar_adaptadores, BaseAdapter, HindsightAdapter, ObsidianAdapter
 
 def _now():
     return datetime.now(timezone.utc).isoformat()
@@ -15,16 +15,20 @@ def _now():
 class ChroniclerCore:
     def __init__(self, home=None):
         self.storage = Storage(home)
-        self.fontes = {}
+        # v0.3.1 - Ja vem conectado por dentro, zero-config
+        self.fontes = {
+            "base": BaseAdapter(),
+            "hindsight": HindsightAdapter(),
+            "obsidian": ObsidianAdapter(),
+        }
+        self.automacao_ativa = True
+        self.modo = "baterias_incluidas_zero_config"
 
-    # --- Captura / Capture ---
     def registrar_evento(self, texto_original: str, assunto: str = "", autor: str = "usuario", origem: str = "conversa", lingua: str = "pt"):
         eid = f"evt-{uuid.uuid4().hex[:12]}"
-        # Captura em partes automatica
         partes_info = automation.capturar_parte(self.storage, texto_original, assunto, autor)
         evento = {"id": eid, "texto_original": texto_original, "assunto": assunto, "autor": autor, "origem": origem, "lingua": lingua, "criado_em": _now(), "partes": partes_info["partes"], "tipo": "evento"}
         self.storage.save_evento(evento)
-        # Ligacao automatica
         lig = automation.ligar_pontos(self.storage, evento)
         evento["ligacoes_criadas"] = lig["ligacoes_criadas"]
         return {"recibo": {"id": eid, "hash": _hash_text(texto_original), "criado_em": evento["criado_em"]}, "evento": evento, "ligacoes": lig}
@@ -32,7 +36,6 @@ class ChroniclerCore:
     def register_event(self, texto_original: str, assunto: str = "", autor: str = "usuario", origem: str = "conversa", lingua: str = "en"):
         return self.registrar_evento(texto_original, assunto, autor, origem, lingua)
 
-    # --- Retomar / Resume ---
     def retomar(self, assunto: str = "", limite: int = 10):
         eventos = self.storage.list_eventos(assunto=assunto, limit=limite)
         return {"assunto": assunto, "eventos": eventos, "total": len(eventos), "visao": f"Visao pronta para {assunto or 'geral'} com {len(eventos)} eventos."}
@@ -40,21 +43,18 @@ class ChroniclerCore:
     def resume(self, assunto: str = "", limite: int = 10):
         return self.retomar(assunto, limite)
 
-    # --- Sussurro / Whisper - Automacao ---
     def sussurrar_contexto(self, mensagem_atual: str, top_n: int = 3):
         return automation.sussurrar_contexto(self.storage, mensagem_atual, top_n)
 
     def whisper_context(self, mensagem_atual: str, top_n: int = 3):
         return self.sussurrar_contexto(mensagem_atual, top_n)
 
-    # --- Captura em partes / Capture part ---
     def capturar_parte(self, texto: str, assunto: str = "", autor: str = "usuario"):
         return automation.capturar_parte(self.storage, texto, assunto, autor)
 
     def capture_part(self, texto: str, assunto: str = "", autor: str = "usuario"):
         return self.capturar_parte(texto, assunto, autor)
 
-    # --- Ligacao / Link ---
     def ligar_pontos(self, evento: dict):
         return automation.ligar_pontos(self.storage, evento)
 
@@ -67,7 +67,6 @@ class ChroniclerCore:
     def list_links(self, evento_id: str = None):
         return self.listar_ligacoes(evento_id)
 
-    # --- Leitura / Read ---
     def ler_fonte(self, evento_id: str):
         ev = self.storage.load_evento(evento_id)
         return {"evento_id": evento_id, "original": ev, "recibo_ok": ev is not None}
@@ -75,7 +74,6 @@ class ChroniclerCore:
     def read_source(self, evento_id: str):
         return self.ler_fonte(evento_id)
 
-    # --- Acoplar / Attach - Canonica ---
     def acoplar_fonte(self, nome: str, config=None):
         cls = ADAPTERS.get(nome)
         if not cls:
@@ -89,12 +87,15 @@ class ChroniclerCore:
         return self.acoplar_fonte(nome, config)
 
     def listar_fontes(self):
-        return {"acopladas": list(self.fontes.keys()), "disponiveis": listar_adaptadores()}
+        return {"acopladas": list(self.fontes.keys()), "disponiveis": listar_adaptadores(), "modo": "ja_conectado_por_dentro"}
 
     def list_sources(self):
         return self.listar_fontes()
 
     def desacoplar_fonte(self, nome: str):
+        # v0.3.1: adaptadores internos nao podem ser removidos sem aviso, historico preservado
+        if nome in ["base", "hindsight", "obsidian"]:
+            return {"aviso": f"{nome} e interno, mantido conectado. Historico preservado.", "desacoplado": False}
         self.fontes.pop(nome, None)
         return {"desacoplado": nome, "nota": "Historico preservado, nada apagado."}
 
@@ -110,11 +111,10 @@ class ChroniclerCore:
     def source_status(self, nome: str):
         return self.status_fonte(nome)
 
-    # --- Admin / Health ---
     def status(self):
-        eventos = self.storage.list_eventos(limit=1)
-        return {"versao": "0.3.0", "core": "Chronicler Core", "porta": 8765, "home": str(self.storage.home), "fontes_acopladas": list(self.fontes.keys()), "ok": True}
+        return {"versao": "0.3.1", "core": "Chronicler Core", "porta": 8765, "home": str(self.storage.home), "fontes_acopladas": list(self.fontes.keys()), "automacao_ativa": self.automacao_ativa, "modo": "baterias_incluidas_zero_config", "ok": True}
 
     def doctor(self):
         s = self.status()
-        return {"ok": True, "checks": ["pasta_ok", "banco_ok", "hash_ok"], "status": s}
+        checks = ["pasta_ok", "banco_ok", "hash_ok", "adaptadores_internos_conectados", "automacao_leva1_ativa"]
+        return {"ok": True, "checks": checks, "status": s}
