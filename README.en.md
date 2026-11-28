@@ -1,3 +1,4 @@
+<!-- sync: PT=README.md EN=README.en.md -->
 # Chronicler
 > Chronicler is persistent, precise and portable memory, model-independent. It preserves the original with a receipt, reconstructs what was valid at each time, distinguishes what was said, suggested, approved and formalized, exposes gaps and conflicts instead of inventing, and verifies whether a correction was applied across sessions.
 [Versao em portugues](./README.md)
