@@ -4,12 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chronicler"
-version = "0.3.0"
+version = "0.3.2"
 description = "Chronicler Core - memoria persistente, precisa, portatil, PT canonico, EN espelho"
 requires-python = ">=3.11"
 
 [project.scripts]
 chronicler-core = "chronicler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["chronicler*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

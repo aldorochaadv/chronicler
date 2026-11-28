@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: chronicler
+Version: 0.3.0
+Summary: Chronicler Core - memoria persistente, precisa, portatil, PT canonico, EN espelho
+Requires-Python: >=3.11
+License-File: LICENSE
+License-File: NOTICE.md
+Dynamic: license-file
