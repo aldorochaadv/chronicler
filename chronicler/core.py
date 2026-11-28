@@ -1,4 +1,4 @@
-"""Chronicler Core - v0.5.0.
+"""Chronicler Core - v0.6.0.
 Segundo lote de automacao, tudo junto, sem quebrar base.
 PT canonico, EN espelho, ja vem conectado por dentro.
 """
@@ -115,7 +115,7 @@ class ChroniclerCore:
         return archive.listar_arquivados(self.storage)
     def list_archived(self):
         return self.listar_arquivados()
-    # v0.5.0 - Segundo lote
+    # v0.6.0 - Segundo lote
     def criar_chip(self, evento_id: str, etiqueta: str, nota: str = ""):
         return automacao_v050.criar_chip(self.storage, evento_id, etiqueta, nota)
     def create_chip(self, evento_id: str, etiqueta: str, nota: str = ""):
@@ -141,7 +141,7 @@ class ChroniclerCore:
     def natural_question_trigger(self, mensagem: str):
         return self.pergunta_natural_como_gatilho(mensagem)
     def status(self):
-        return {"versao": "0.5.0", "core": "Chronicler Core", "porta": 8765, "home": str(self.storage.home), "fontes_acopladas": list(self.fontes.keys()), "automacao_ativa": self.automacao_ativa, "modo": "baterias_incluidas_zero_config", "ok": True}
+        return {"versao": "0.6.0", "core": "Chronicler Core", "porta": 8765, "home": str(self.storage.home), "fontes_acopladas": list(self.fontes.keys()), "automacao_ativa": self.automacao_ativa, "modo": "baterias_incluidas_zero_config", "ok": True}
     def doctor(self):
         s = self.status()
         checks = ["pasta_ok", "banco_ok", "hash_ok", "adaptadores_internos_conectados", "automacao_leva1_ativa", "v040_5_incrementos_ok", "v050_segundo_lote_ok"]

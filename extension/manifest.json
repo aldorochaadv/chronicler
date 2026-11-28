@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Chronicler Bridge",
+  "version": "0.6.0",
+  "description": "Manda chat da web para o Chronicler local em http://127.0.0.1:8765. So local, nada vai para nuvem.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["http://127.0.0.1:8765/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["https://*.perplexity.ai/*", "https://*.deepseek.com/*", "https://*.claude.ai/*", "https://*.chatgpt.com/*", "https://*.meta.ai/*", "https://*.gemini.google.com/*"], "js": ["content.js"] }],
+  "action": { "default_title": "Chronicler Bridge - Web -> Local" }
+}
