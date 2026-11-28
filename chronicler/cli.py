@@ -1,4 +1,4 @@
-﻿"""CLI - chronicler-core start/status/stop/doctor - v0.3.1
+"""CLI - chronicler-core start/status/stop/doctor - v0.3.3
 Ja vem conectado por dentro, zero-config, baterias incluidas.
 """
 import argparse
@@ -12,7 +12,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     core = ChroniclerCore(home=args.home)
     if args.cmd == "start":
-        print("Chronicler Core v0.3.1 subindo em localhost:8765")
+        print("Chronicler Core v0.3.3 subindo em localhost:8765")
         print(f"Home: {core.storage.home}")
         print(f"Fontes ja conectadas por dentro: {list(core.fontes.keys())}")
         print("Automacao Leva 1 ativa: sussurro + captura em partes + ligacao dos pontos")

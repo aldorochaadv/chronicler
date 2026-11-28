@@ -1,4 +1,4 @@
-﻿"""Chronicler Core - v0.3.1.
+"""Chronicler Core - v0.3.3.
 Correcao: ja vem conectado por dentro, zero-config, baterias incluidas.
 Ninguem de fora precisa conectar. start ja sobe com adaptadores internos.
 Dualidade total PT canonico, EN espelho.
@@ -15,7 +15,7 @@ def _now():
 class ChroniclerCore:
     def __init__(self, home=None):
         self.storage = Storage(home)
-        # v0.3.1 - Ja vem conectado por dentro, zero-config
+        # v0.3.3 - Ja vem conectado por dentro, zero-config
         self.fontes = {
             "base": BaseAdapter(),
             "hindsight": HindsightAdapter(),
@@ -93,7 +93,7 @@ class ChroniclerCore:
         return self.listar_fontes()
 
     def desacoplar_fonte(self, nome: str):
-        # v0.3.1: adaptadores internos nao podem ser removidos sem aviso, historico preservado
+        # v0.3.3: adaptadores internos nao podem ser removidos sem aviso, historico preservado
         if nome in ["base", "hindsight", "obsidian"]:
             return {"aviso": f"{nome} e interno, mantido conectado. Historico preservado.", "desacoplado": False}
         self.fontes.pop(nome, None)
@@ -112,7 +112,7 @@ class ChroniclerCore:
         return self.status_fonte(nome)
 
     def status(self):
-        return {"versao": "0.3.1", "core": "Chronicler Core", "porta": 8765, "home": str(self.storage.home), "fontes_acopladas": list(self.fontes.keys()), "automacao_ativa": self.automacao_ativa, "modo": "baterias_incluidas_zero_config", "ok": True}
+        return {"versao": "0.3.3", "core": "Chronicler Core", "porta": 8765, "home": str(self.storage.home), "fontes_acopladas": list(self.fontes.keys()), "automacao_ativa": self.automacao_ativa, "modo": "baterias_incluidas_zero_config", "ok": True}
 
     def doctor(self):
         s = self.status()

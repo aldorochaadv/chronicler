@@ -26,3 +26,9 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+src/*.egg-info/
+*.egg-info/
+build/
+dist/
+

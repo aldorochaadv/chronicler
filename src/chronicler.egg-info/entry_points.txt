@@ -1,2 +1,0 @@
-[console_scripts]
-chronicler-core = chronicler.cli:main
